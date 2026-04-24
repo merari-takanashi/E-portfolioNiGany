@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+  <html>
+    <head>
+      <title>E-portfolio</title>
+      <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet">
+      <style>
+        #sectionNav::-webkit-scrollbar {
+          width: 6px;
+        }
+        #sectionNav::-webkit-scrollbar-thumb {
+          background: rgba(255,255,255,0.25);
+          border-radius: 10px;
+        }
+        #sectionNav::-webkit-scrollbar-thumb:hover{
+          background: rgba(255,255,255,0.5);
+        }
+        #sectionNav::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        #boxD::-webkit-scrollbar {
+          width: 6px;
+        }
+        #boxD::-webkit-scrollbar-thumb {
+          background: rgba(255,255,255,0.25);
+          border-radius: 10px;
+        }
+        #boxD::-webkit-scrollbar-thumb:hover{
+          background: rgba(255,255,255,0.5);
+        }
+        #boxD::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        body {
+          background: url('https://backiee.com/static/wallpapers/5120x2880/427149.jpg') no-repeat center center fixed;
+          background-size: cover;
+          margin: 30px;
+        
+        /*text*/
+          font-family: 'Merriweather', serif;
+        
+        /*Elements*/
+          scroll-behavior: smooth;
+          scrollbar-width: thin;
+          scrollbar-color: #888;
+        }
+        header {
+          background: rgba(255, 255, 255, 0.08);
+          backdrop-filter: blur(10px);
+          border-radius: 10px;
+          padding: 10px;
+          text-align: center;
+          color: white;
+        }
+        footer {
+          color: white;
+        }
+        .container {
+          display: flex;
+          gap: 10px;
+          margin-top: 20px;
+          align-items: flex-start;
+        }
+        section {
+          border-radius: 15px;
+          backdrop-filter: blur(10px);
+        }
+        #sectionNav {
+          flex: 0 0 20%;
+          overflow-y: auto;
+          height: 60vh;
+          scrollbar-gutter: stable;
+        }
+        #sectionMain {
+          flex: 1; display: block;
+        }
+        .panel {
+          display: flex;
+          flex-direction: column;
+        }
+        
+        .fade.show {
+          opacity: 1;
+          transform:
+          translateY(0);
+        }
+        .fade {
+          opacity: 0;
+          transform: translateY(10px);
+          transition: all 0.3s ease;
+        }
+        .active {
+          background: rgba(255, 255, 255, 0.25);
+          transform: scale(1.03);
+          box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+        }
+        
+        .box, section, header {
+          background: rgba(255, 255, 255, 0.08);
+          backdrop-filter: blur(15px);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .box:hover::before {
+          opacity: 1;
+        }
+        .box:hover {
+          background: rgba(255, 255, 255, 0.12);
+          box-shadow: 0 0 10px rgba(255,255,255,0.15), 0 0 25px rgba(255,255,255,0.1);
+        }
+        
+        .navBox {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        }
+        .box {
+          width: calc(100% - 30px);
+          height: 150px;
+          background: rgba(255, 255, 255, 0.08);
+          margin: 15px auto;
+          border-radius: 10px;
+          box-sizing: border-box;
+          transition: all 0.2s ease;
+          position: relative;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          
+        /* text */
+          color: white;
+          text-align: center;
+          line-height: normal;
+        }
+        .box:hover .icon {
+          transform: scale(1.1);
+        }
+        .icon {
+          width: 70px;
+          height: 70px;
+          object-fit: contain;
+          margin-top: 8px;
+          margin-bottom: 8px;
+          transition: all 0.2s ease;
+          filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+          border-radius: 10px;
+        }
+        
+        #boxD {
+          max-height: 450px;
+          overflow-y: auto;
+          padding: 25px;
+          display: block;
+          height: auto;
+          text-align: left;
+          background: rgba(255,255,255,0.06);
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+        }
+        #boxD h2 {
+          margin-bottom: 12px;
+          text-align: center;
+          font-size: 1.8em;
+          letter-spacing: 1px;
+        }
+        #boxD h4 div {
+          line-height: 1.6;
+          font-size: 1em;
+          opacity: 0.9;
+          white-space: pre-line;
+        }
+        #boxD ul {
+          padding-left: 20px;
+          margin-bottom: 10px;
+        }
+        #boxD li {
+          margin-bottom: 5px;
+        }
+        #boxD p {
+        margin: 5px 0 10px;
+        }
+        #boxD h2, #boxD h3 {
+          margin-top: 15px;
+          margin-bottom: 5px;
+        }
+        
+        #Clock {
+          padding: 10px;
+          font-weight: bold;
+          letter-spacing: 2px;
+          height: auto;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          line-height: 30px;
+          background: rgba(255, 255, 255, .0);
+          border: 0;
+        }
+        #Time {
+          font-size: 2.5em
+        }
+        #Date {
+          font-size: 1em
+        }
+        .day .box {
+          color: white;
+        }
+        .night .box {
+          color: white;
+        }
+        
+        @media (max-width: 600px) {
+          .container {
+            flex-direction: column;
+            flex-wrap: wrap;
+          }
+        section {
+          height: auto;
+        }
+        }
+        #column2 {
+          padding-bottom: 20px;
+        }
+        
+        .album {
+          display: flex;
+          flex-direction: column;
+          overflow-y: auto;
+          height: 300px;
+
+          gap: 20px;
+          padding: 20px;
+
+          scroll-snap-type: y mandatory;
+          scroll-behavior: smooth;
+
+          align-items: center;
+          scroll-padding-block: 250px;
+        }
+        .album::-webkit-scrollbar {
+          display: none;
+        }
+        .albumImg {
+          height: 200px;
+          width: auto;
+          object-fit: cover;
+
+          border-radius: 15px;
+
+          scroll-snap-align: center;
+
+          opacity: 0.6;
+          transform: scale(0.8);
+          transition: transform 0.3s ease, opacity 0.3s ease;
+          scroll-snap-align: center;
+        }
+        .albumImg:has(+ .albumImg), .albumImg {
+          scroll-snap-stop: always;
+        }
+        .albumImg.active {
+          opacity: 1;
+          transform: scale(1.02);
+        }
+        .album::before {
+          content: "";
+          height: 10px;
+          flex-shrink: 0;
+        }
+        .album::after {
+          content: "";
+          height: 100px;
+          flex-shrink: 0;
+        }
+        .album a {
+          display: flex;
+          justify-content: center;
+        }
+        .album a img {
+          cursor: pointer;
+        }
+        .albumImg.active {
+          transform: scale(1.08);
+          opacity: 1;
+          filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
+        }
+        
+        .glass-link {
+          padding: 10px 15px;
+          border-radius: 10px;
+          background: rgba(255,255,255,0.1);
+          backdrop-filter: blur(10px);
+          text-decoration: none;
+          color: white;
+          transition: 0.3s;
+        }
+        .glass-link:hover {
+          background: rgba(255,255,255,0.2);
+        }
+      </style>
+    </head>
+    <body>
+      <header>
+        <h1>E-PORTFOLIO</h1>
+        <h2>
+          <a href="https://www.instagram.com/changliutqt?igsh=MnM0ZjBxNGNveXhj&utm_source=qr" class="glass-link">Instagram</a>
+          <a href="https://www.facebook.com/ChangliuTqT/" class="glass-link"> Facebook</a>
+        </h2>
+      </header>
+      <div class="container">
+        <section id="sectionNav">
+          <nav id="column1" class="panel">
+            <div id="Clock" class="box">
+              <div id="Time"></div>
+              <div id="Date"></div>
+            </div>
+            <div id="boxAM" class="box navBox" onclick="showContent('About Me'); setActive(this)">
+                <img src="https://uploads.onecompiler.io/444u3tahe/44kgxwcja/Untitled%20design%20(1).png" class=icon />
+                <h4>About Me</h4>
+              </div>
+            <div id="boxCV" class="box navBox" onclick="showContent('Curriculum Vitae'); setActive(this)">
+                <img src="https://uploads.onecompiler.io/444u3tahe/44kgxwcja/Untitled%20design%20(2).png" class=icon />
+                <h4>Curriculum Vitae</h4>
+              </div>
+            <div id="boxG" class="box navBox" onclick="showContent('Goals'); setActive(this)">
+                <img src="https://uploads.onecompiler.io/444u3tahe/44kgxwcja/Untitled%20design%20(3).png" class=icon />
+                <h4>Goals</h4>
+              </div>
+            <div id="boxPA" class="box navBox" onclick="showContent('Personal Achievements'); setActive(this)">
+                <img src="https://uploads.onecompiler.io/444u3tahe/44kgxwcja/Untitled%20design%20(4).png" class=icon />
+                <h4>Personal Achievements</h4>
+              </div>
+            <div id="boxA" class="box navBox" onclick="showContent('Album'); setActive(this)">
+                <img src="https://uploads.onecompiler.io/444u3tahe/44kgxwcja/Untitled%20design%20(5).png" class=icon />
+                <h4>Album</h4>
+              </div>
+          </nav>
+        </section>
+        <section id="sectionMain">
+          <div id="column2" class="panel">
+            <div id="boxD" class="box"></div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <h1>Philosophy:</h1>
+        <h3>
+        I believe that understanding comes from the value of something limited.<br>
+        Whether in technology, nature, daily life, inter alia... everything exits within constraints & change.<br>
+        You have to understand that not everything will always stay just for you to observe.<br>
+        Changing isn't a limiting factor. It will always give oppertunities depending on how you understand it.<br>
+        To me, every day can be better or per contra, but it never limits you to change how the day goes.
+        </h3>
+      </footer>
+      <script>
+        //{Clock}
+        function updateClock() {
+          const now = new Date();
+              
+        // Time
+          const hours = String(now.getHours()).padStart(2, '0');
+          const minutes = String(now.getMinutes()).padStart(2, '0');
+          const timeString = `${hours}:${minutes}`;
+              
+        // Date
+          const options = {
+                weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric'
+              };
+              
+          const dateString = now.toLocaleDateString('en-US', options);
+              
+        // Set content
+          document.getElementById("Time").textContent = timeString;
+          document.getElementById("Date").textContent = dateString;
+        }
+        function updateTheme() {
+          const hour = new Date().getHours();
+          const clock = document.body;
+          clock.classList.remove("day", "night");
+          if (hour >= 6 && hour < 18) {
+                clock.classList.add("day");
+              }
+          else {
+                clock.classList.add("night");
+              }
+        }
+        setInterval(updateClock, 1000);
+        updateTheme();
+        updateClock();
+            
+        //{boxD content}
+        const ContentData = {
+"About Me": `I am Nick Arvin Aquino Hortaleza from Grade 11 of University of the Cordilleras under the TVL ICT CCT strand.
+I have 4 years of experience in computer troubleshooting, data recovery and hardware assembly.
+I also have an interest in planting, composting and general botany.
+With my skills, experience, and academic background,
+I aim to fulfill both technology and practical environment systems in future projects.
+`,
+"Curriculum Vitae": `<h2>Education</h2>
+
+<h3>University of the Cordilleras</h3>
+<p>Grade 11 (Current)</p>
+<ul>
+<li>Event Assistant</li>
+</ul>
+
+<h3>Don Bosco High School, Baguio City</h3>
+<p>Grade 10</p>
+<ul>
+<li>TLE Awardee</li>
+<li>Rubik’s Cube Competition Participant</li>
+</ul>
+
+<h3>Valley High School, Sacramento, California</h3>
+<p>Grade 9</p>
+<ul>
+<li>GPA: 3.625</li>
+</ul>
+
+<h3>Samuel Jackman Middle School, Sacramento</h3>
+<p>Grade 7–8</p>
+<ul>
+<li>GPA Treat Day (3.17)</li>
+<li>8th Grade Promotion<br></li>
+</ul>
+
+<h3>Cinnamon Elementary School, Lemoore</h3>
+<p>Grade 2–5</p>
+<ul>
+<li>Perfect Attendance</li>
+<li>Best of Character</li>
+</ul>
+
+<h3>Charles Mack Elementary School, Sacramento</h3>
+<p>Grade K–2 & 5–6</p>
+<ul>
+<li>Perfect Attendance</li>
+</ul>
+
+<h2>Skills</h2>
+<ul>
+<li>Computer Troubleshooting</li>
+<li>Basic Web Development (HTML, CSS, JavaScript)</li>
+<li>Hardware Assembly</li>
+<li>Basic Networking</li>
+</ul>
+`,
+"Goals":`
+<ul>
+<li>Improve coding skills in C++, C, JavaScript, & HTML</li>
+<li>Build projects such as efficient compost systems and improved GUI designs</li>
+<li>Expand knowledge in operating systems, networking & cybersecurity</li>
+</ul>
+`,
+"Personal Achievements": `
+<ul>
+<li>Designed and developed a fully functional e-portfolio using raw HTML, CSS, and JavaScript</li>
+<li>Developing a minimal vermicompost system with seed germination section</li>
+<li>Built a budget-friendly surround sound system</li>
+</ul>
+`,
+"Album": [
+"https://scontent.fcrk1-2.fna.fbcdn.net/v/t1.15752-9/669942656_882621621505628_4785142127971568647_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=fc17b8&efg=eyJxZV9ncm91cHMiOlsiaWdkX2Jlc3RfZWZmb3J0X2ltYWdlOmNvbnRyb2wiXX0%3D&_nc_ohc=yj9bcwp8uYYQ7kNvwGdr0sB&_nc_oc=AdqH1KTcI0qKzsKkO3AewbBvw-pEKdFEYyS15xMuIlip5Wrmz2TrXWq43HVb-zNFXHs&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_ss=7a2a8&oh=03_Q7cD5AGSFp8sudVkbqFOhKey54-CSRioTG6F99mB9_8pAjQ8ZA&oe=6A0C4C2B",
+"https://scontent.fcrk1-2.fna.fbcdn.net/v/t1.15752-9/670478009_26781872838112680_8068254889430466473_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=fc17b8&efg=eyJxZV9ncm91cHMiOlsiaWdkX2Jlc3RfZWZmb3J0X2ltYWdlOmNvbnRyb2wiXX0%3D&_nc_ohc=WubPAYKLIoIQ7kNvwGlpA3_&_nc_oc=Ado54EdJ746tcKbnY8w3agBN3RvCnEe58Ga3mHT7lJytqmxNQIYN6z06hutXvclGuWM&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_ss=7a2a8&oh=03_Q7cD5AGbqVEsv249R7KEt5sX3Ca6Yyp7_-yEeKgEhVs1_Aq0FA&oe=6A0C5877",
+"https://scontent.fcrk1-1.fna.fbcdn.net/v/t1.15752-9/672050048_2154443125410250_7919560030822241523_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=fc17b8&efg=eyJxZV9ncm91cHMiOlsiaWdkX2Jlc3RfZWZmb3J0X2ltYWdlOmNvbnRyb2wiXX0%3D&_nc_ohc=sO8Q-ArZcboQ7kNvwETL_qj&_nc_oc=AdrD2mHv93Or6xkzXylpplhZRjb9ze0F6VP7-Iu8KbNEiglmia3Ac01uiBjZA1WCakk&_nc_zt=23&_nc_ht=scontent.fcrk1-1.fna&_nc_ss=7a2a8&oh=03_Q7cD5AHVJRNCFOS5qABGDzyciErRXdZiGEE5OsS_nopPDSuclA&oe=6A0C6CDE",
+"https://scontent.xx.fbcdn.net/v/t1.15752-9/673502752_824021510750565_5147148529764476492_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=fc17b8&efg=eyJxZV9ncm91cHMiOlsiaWdkX2Jlc3RfZWZmb3J0X2ltYWdlOmNvbnRyb2wiXX0%3D&_nc_ohc=6ryNOkb2D84Q7kNvwGZRNWu&_nc_oc=Adpe3FauUdQHaFxuupZ9L-CN4-pVmFBsThj1oMGaItYzYKK2Fw0LJN7blXX09tn0l5Z7xys6KVqrpX4GRamDjYHm&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD5AFNrei2IBF90UXNcQtMIDqYTH1GR4fPRO1b_lQMTh2YZg&oe=6A0C750F"
+]
+            };
+            
+        function showContent(title) {
+          const box = document.getElementById("boxD");
+          box.classList.remove("fade", "show");
+          
+          box.style.overflowY = "auto";
+              
+          setTimeout(() => {
+              if (title === "Album") {
+                  renderAlbum();
+                  return;
+                }
+              box.innerHTML = `
+              <h2>${title}</h2>
+              <div>${ContentData[title] || "No content found."}</div> `;
+              
+              box.classList.add("fade", "show");
+          }, 150);
+        }
+        function setActive(element) {
+          document.querySelectorAll('#sectionNav .box')
+          .forEach(box => box.classList.remove('active'));
+          element.classList.add('active');
+        }
+        const album = document.getElementById("album");
+
+        function renderAlbum() {
+          const box = document.getElementById("boxD");
+          const images = ContentData["Album"];
+
+          let html = `<h2>Album: With Friends and Peers</h2>
+          <div class="album" id="album">`;
+
+          images.forEach(src => {
+            html += `<img src="${src}" class="albumImg">`;
+          });
+
+          html += `</div>`;
+          box.innerHTML = html;
+
+          const album = document.getElementById("album");
+          const imgs = document.querySelectorAll(".albumImg");
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("active");
+                } else {
+                  entry.target.classList.remove("active");
+                }
+              });
+            },
+            {
+              root: album,
+              threshold: 0.7
+            }
+          );
+
+          imgs.forEach(img => observer.observe(img));
+        }
+        showContent('About Me');
+        </script>
+    </body>
+  </html>
